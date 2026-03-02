@@ -1,0 +1,84 @@
+{
+  "patterns": {
+    "fail": {
+      "missing_error_handling": {
+        "severity": "error",
+        "description": "Script lacks try/catch or error handling around critical operations",
+        "match": "(?:fs\\.(?:readFileSync|writeFileSync|mkdirSync|readdirSync)|require\\()(?![\\s\\S]*?(?:try|catch))",
+        "fix": "wrap_try_catch"
+      },
+      "missing_exit_code": {
+        "severity": "error",
+        "description": "Main script does not call process.exit with non-zero on failure",
+        "match": "catch\\s*\\([^)]*\\)\\s*\\{[^}]*(?!process\\.exit)",
+        "fix": "add_exit_code"
+      },
+      "uncaught_async": {
+        "severity": "error",
+        "description": "Async functions without proper error handling",
+        "match": "async\\s+function\\s+\\w+\\s*\\([^)]*\\)\\s*\\{(?![\\s\\S]*?(?:try|catch))",
+        "fix": "wrap_async_try_catch"
+      }
+    },
+    "warn": {
+      "missing_use_strict": {
+        "severity": "warning",
+        "description": "Script file missing 'use strict' directive",
+        "match": "^(?!.*['\"]use strict['\"])",
+        "fix": "add_use_strict"
+      },
+      "console_log_in_production": {
+        "severity": "warning",
+        "description": "console.log statements should use structured logging",
+        "match": "console\\.log\\(",
+        "fix": "replace_console_log"
+      },
+      "missing_description_in_package": {
+        "severity": "warning",
+        "description": "package.json missing description field",
+        "match": "\"description\":\\s*\"\"",
+        "fix": "flag_missing_description"
+      }
+    },
+    "scripts": {
+      "missing_shebang": {
+        "severity": "error",
+        "description": "Executable script missing shebang line",
+        "match": "^(?!#!)",
+        "fix": "add_shebang"
+      },
+      "missing_main_entry": {
+        "severity": "error",
+        "description": "package.json missing or incorrect main entry",
+        "match": "\"main\":\\s*\"(?!scripts/)",
+        "fix": "fix_main_entry"
+      },
+      "missing_skill_md": {
+        "severity": "error",
+        "description": "Skill directory missing SKILL.md file",
+        "match": null,
+        "fix": "flag_missing_skill_md"
+      },
+      "missing_frontmatter": {
+        "severity": "error",
+        "description": "SKILL.md missing YAML frontmatter with name and description",
+        "match": "^(?!---)",
+        "fix": "add_frontmatter_stub"
+      },
+      "empty_scripts_dir": {
+        "severity": "error",
+        "description": "Skill has no scripts directory or it is empty",
+        "match": null,
+        "fix": "flag_empty_scripts"
+      }
+    }
+  },
+  "fixTemplates": {
+    "wrap_try_catch": "try {\n  ${code}\n} catch (err) {\n  console.error('Error:', err.message);\n  process.exit(1);\n}",
+    "add_exit_code": "process.exit(1);",
+    "wrap_async_try_catch": "try {\n  ${code}\n} catch (err) {\n  console.error('Error:', err.message);\n  process.exit(1);\n}",
+    "add_use_strict": "'use strict';",
+    "add_shebang": "#!/usr/bin/env node",
+    "add_frontmatter_stub": "---\nname: unnamed-skill\ndescription: TODO - add description\n---"
+  }
+}

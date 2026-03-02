@@ -1,0 +1,17 @@
+{
+  "name": "audit-pattern-fixer",
+  "version": "1.0.0",
+  "description": "Automatically detects and fixes common audit patterns in OpenClaw skills before they fail review.",
+  "main": "scripts/main.js",
+  "scripts": {
+    "start": "node scripts/main.js",
+    "test": "node --test scripts/*.test.js"
+  },
+  "keywords": [
+    "audit",
+    "fixer",
+    "openclaw",
+    "automation"
+  ],
+  "license": "MIT"
+}

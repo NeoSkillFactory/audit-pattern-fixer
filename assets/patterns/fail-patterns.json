@@ -1,0 +1,23 @@
+{
+  "patterns": [
+    {
+      "id": "missing_error_handling",
+      "category": "fail",
+      "severity": "error",
+      "description": "Script lacks try/catch around critical file system operations",
+      "fsOperations": ["readFileSync", "writeFileSync", "mkdirSync", "readdirSync", "unlinkSync", "renameSync"]
+    },
+    {
+      "id": "missing_exit_code",
+      "category": "fail",
+      "severity": "error",
+      "description": "Catch block does not call process.exit(1) on failure"
+    },
+    {
+      "id": "uncaught_async",
+      "category": "fail",
+      "severity": "error",
+      "description": "Async function without try/catch error handling"
+    }
+  ]
+}

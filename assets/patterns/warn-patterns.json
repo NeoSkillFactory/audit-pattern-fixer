@@ -1,0 +1,22 @@
+{
+  "patterns": [
+    {
+      "id": "missing_use_strict",
+      "category": "warn",
+      "severity": "warning",
+      "description": "JavaScript file missing 'use strict' directive"
+    },
+    {
+      "id": "console_log_in_production",
+      "category": "warn",
+      "severity": "warning",
+      "description": "console.log usage in production code"
+    },
+    {
+      "id": "missing_description_in_package",
+      "category": "warn",
+      "severity": "warning",
+      "description": "package.json has empty description field"
+    }
+  ]
+}

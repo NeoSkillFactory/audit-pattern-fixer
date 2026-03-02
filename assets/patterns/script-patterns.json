@@ -1,0 +1,34 @@
+{
+  "patterns": [
+    {
+      "id": "missing_shebang",
+      "category": "scripts",
+      "severity": "error",
+      "description": "Executable script missing shebang line"
+    },
+    {
+      "id": "missing_main_entry",
+      "category": "scripts",
+      "severity": "error",
+      "description": "package.json main field not pointing to scripts/ directory"
+    },
+    {
+      "id": "missing_skill_md",
+      "category": "scripts",
+      "severity": "error",
+      "description": "Skill directory missing SKILL.md file"
+    },
+    {
+      "id": "missing_frontmatter",
+      "category": "scripts",
+      "severity": "error",
+      "description": "SKILL.md missing YAML frontmatter with name and description"
+    },
+    {
+      "id": "empty_scripts_dir",
+      "category": "scripts",
+      "severity": "error",
+      "description": "Skill has no scripts directory or it is empty"
+    }
+  ]
+}
