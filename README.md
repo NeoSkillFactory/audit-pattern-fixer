@@ -2,20 +2,22 @@
 
 ![Audit](https://img.shields.io/badge/audit%3A%20PASS-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue) ![OpenClaw](https://img.shields.io/badge/OpenClaw-skill-orange)
 
-> A skill that automatically fixes recurring audit patterns in OpenClaw skills, particularly issues related to: **fail**, **warn**, scripts. Analyzes skill code a
+> Automatically detects and fixes common audit patterns in OpenClaw skills before they fail review.
 
-I don't have context about what you were working on previously. Could you please let me know what task you'd like me to continue with? I'm ready to help with whatever you need.
+## Features
 
-## OpenClaw Marketplace
+- **Pattern Analysis** — Finds fail/warn/script issues in skill logic
+- **Smart Fixing** — Applies config-based fixes preserving code intent
+- **CLI Integration** — Full command-line interface with proper exit codes
+- **Batch Processing** — Processes multiple skills at once
+- **Code Integrity** — Maintains original formatting while fixing
+- **Reporting** — Detailed audit fix reports
 
-This skill is available on [ClawHub](https://clawhub.ai) — the OpenClaw skill marketplace.
-Install it in any OpenClaw agent workspace with:
+## GitHub
 
-```bash
-clawhub install audit-pattern-fixer
-```
+Source code: [github.com/NeoSkillFactory/audit-pattern-fixer](https://github.com/NeoSkillFactory/audit-pattern-fixer)
 
-**Recommended price when commercial:** $29 USD
+**Price suggestion:** $29 USD
 
 ## License
 
