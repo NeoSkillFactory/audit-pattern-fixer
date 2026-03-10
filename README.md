@@ -17,8 +17,6 @@
 
 Source code: [github.com/NeoSkillFactory/audit-pattern-fixer](https://github.com/NeoSkillFactory/audit-pattern-fixer)
 
-**Price suggestion:** $29 USD
-
 ## License
 
 MIT © NeoSkillFactory
